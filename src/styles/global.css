@@ -11,6 +11,10 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  /* Prevent horizontal scroll and layout-shift shaking on all screens */
+  overflow-x: hidden;
+  overflow-y: scroll;        /* reserve scrollbar gutter to prevent layout shift */
+  scrollbar-gutter: stable;  /* modern browsers: keeps gutter even when scrollbar hides */
 }
 
 body {
@@ -18,10 +22,14 @@ body {
   color: var(--color-text-body);
   background-color: var(--color-bg-sand);
   line-height: 1.65;
+  /* Prevent horizontal overflow / shaking */
   overflow-x: hidden;
+  max-width: 100vw;
   width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Prevent tap callout on iOS that can cause jank */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Bauhaus font ONLY for Big Titles */
@@ -276,6 +284,8 @@ p, a, input, select, textarea,
 /* Hover Lift */
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+  isolation: isolate;
 }
 
 .hover-lift:hover {
@@ -328,4 +338,50 @@ textarea:focus-visible {
     display: flex;
     justify-content: center;
   }
+}
+
+/* ═══════════════════════════════════════════════
+   Anti-shake / Anti-overflow fixes for small screens
+   Prevents horizontal scroll, shaking & layout jumps
+   ═══════════════════════════════════════════════ */
+
+/* Clamp all images, videos and iframes to viewport */
+img, video, iframe, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent any section from ever overflowing horizontally */
+section,
+header,
+footer,
+nav,
+.container-custom {
+  max-width: 100%;
+}
+
+/* Prevent full-bleed background sections from causing scrollbar */
+section[style*="backgroundImage"],
+div[style*="backgroundImage"] {
+  max-width: 100vw;
+}
+
+/* Prevent Bootstrap row negative margins from leaking outside on mobile */
+@media (max-width: 767.98px) {
+  .row {
+    --bs-gutter-x: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .row > * {
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+  }
+}
+
+/* Stop hardware-accelerated elements from triggering paint outside bounds.
+   The main .hover-lift rule is defined above — this ensures layering is contained. */
+.hover-lift {
+  isolation: isolate;
 }
