@@ -318,7 +318,12 @@ textarea:focus-visible {
   .mobile-center-content .section-tag,
   .mobile-center-content .section-title,
   .mobile-center-content .section-description,
-  .mobile-center-content p {
+  .mobile-center-content h1,
+  .mobile-center-content h2,
+  .mobile-center-content h3,
+  .mobile-center-content h4,
+  .mobile-center-content p,
+  .mobile-center-content img {
     text-align: center !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -384,4 +389,83 @@ div[style*="backgroundImage"] {
    The main .hover-lift rule is defined above — this ensures layering is contained. */
 .hover-lift {
   isolation: isolate;
+}
+
+/* ═══════════════════════════════════════════════
+   About Page Responsive Components
+   ═══════════════════════════════════════════════ */
+
+.about-hero-full {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+/* Circular collage sizing that never overflows on 320px+ viewports */
+.about-circle-collage {
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  padding: 16px;
+}
+
+.about-circle-inset-top {
+  width: 30%;
+  aspect-ratio: 1 / 1;
+  top: 0;
+  right: 0;
+}
+
+.about-circle-inset-bottom {
+  width: 22%;
+  aspect-ratio: 1 / 1;
+  bottom: 0;
+  right: 4%;
+}
+
+@media (max-width: 575.98px) {
+  .about-circle-collage {
+    width: min(100%, 310px);
+    padding: 12px;
+  }
+}
+
+/* Team section 5-column responsive grid */
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 479.98px) {
+  .about-team-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .about-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 992px) {
+  .about-team-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Contact Page Form & Responsive Styling */
+.contact-field::placeholder {
+  color: #9CA3AF;
+  opacity: 1;
+}
+
+.contact-field:focus {
+  background-color: #EFECE5 !important;
+  border-color: rgba(252, 63, 4, 0.35) !important;
 }

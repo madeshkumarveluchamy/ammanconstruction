@@ -1,7 +1,14 @@
 import React from 'react';
 import { Mail, Phone } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
+  const handleNav = (e, page, sectionId = null) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(page, sectionId);
+    }
+  };
+
   return (
     <footer 
       style={{ 
@@ -12,11 +19,11 @@ export default function Footer() {
       }}
     >
       <div className="container-custom">
-        <div className="row g-4 g-lg-5 mb-5 text-center text-lg-start">
+        <div className="row g-4 g-lg-5 mb-5 text-center text-lg-start justify-content-center">
           {/* Column 1: Logo & Address */}
-          <div className="col-12 col-md-6 col-lg-4">
+          <div className="col-12 col-lg-4">
             <div className="mb-4 d-flex justify-content-center justify-content-lg-start">
-              <a href="#home" className="d-inline-block text-decoration-none">
+              <a href="/" onClick={(e) => handleNav(e, 'home')} className="d-inline-block text-decoration-none">
                 <img 
                   src="/assets/brand-logo.webp" 
                   alt="The Amman Constructions" 
@@ -70,7 +77,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Pages */}
-          <div className="col-6 col-md-3 col-lg-2 offset-lg-1">
+          <div className="col-6 col-md-4 col-lg-2 offset-lg-1">
             <h4 
               className="fs-5 fw-semibold text-white mb-3"
               style={{ fontFamily: 'var(--font-body)', fontSize: '20px' }}
@@ -80,7 +87,8 @@ export default function Footer() {
             <ul className="list-unstyled d-flex flex-column gap-2" style={{ fontSize: '15px', fontFamily: 'var(--font-body)' }}>
               <li>
                 <a 
-                  href="#home" 
+                  href="/" 
+                  onClick={(e) => handleNav(e, 'home')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
@@ -91,7 +99,8 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="#about" 
+                  href="/about" 
+                  onClick={(e) => handleNav(e, 'about')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
@@ -102,7 +111,8 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="#services" 
+                  href="/services" 
+                  onClick={(e) => handleNav(e, 'services')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
@@ -113,7 +123,8 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="#projects" 
+                  href="/#projects" 
+                  onClick={(e) => handleNav(e, 'home', 'projects')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
@@ -124,7 +135,8 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="#contact" 
+                  href="/contact" 
+                  onClick={(e) => handleNav(e, 'contact')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
@@ -137,7 +149,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Utilities */}
-          <div className="col-6 col-md-3 col-lg-2">
+          <div className="col-6 col-md-4 col-lg-2">
             <h4 
               className="fs-5 fw-semibold text-white mb-3"
               style={{ fontFamily: 'var(--font-body)', fontSize: '20px' }}
@@ -182,7 +194,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Follow Us */}
-          <div className="col-12 col-md-6 col-lg-3">
+          <div className="col-12 col-md-4 col-lg-3">
             <h4 
               className="fs-5 fw-semibold text-white mb-3"
               style={{ fontFamily: 'var(--font-body)', fontSize: '20px' }}

@@ -50,7 +50,7 @@ export default function ServicesRibbon() {
       }}
     >
       <div className="container-custom">
-        <div className="d-flex flex-wrap flex-lg-nowrap align-items-center justify-content-between">
+        <div className="d-flex flex-wrap flex-lg-nowrap align-items-center justify-content-center justify-content-lg-between">
           {services.map((service, index) => (
             <React.Fragment key={service.id}>
               {/* Service Item */}

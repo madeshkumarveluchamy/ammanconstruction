@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node -e \"require.resolve('vite/package.json')\" 2>/dev/null || npm ci --no-audit --no-fund",
+    "prebuild": "node -e \"try{require.resolve('vite/package.json')}catch(e){process.exit(1)}\" || npm ci --no-audit --no-fund",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
 
 export default function BookingModal({ isOpen, onClose, defaultService = 'Residential Construction' }) {
@@ -10,6 +10,10 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
     service: defaultService,
     message: '',
   });
+
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, service: defaultService }));
+  }, [defaultService]);
 
   if (!isOpen) return null;
 

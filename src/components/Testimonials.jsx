@@ -34,7 +34,7 @@ const reviews = [
 
 function StarRating() {
   return (
-    <div className="d-flex align-items-center gap-1 mb-3">
+    <div className="d-flex align-items-center justify-content-center justify-content-lg-start gap-1 mb-3">
       {[...Array(5)].map((_, i) => (
         <Star key={i} size={18} fill="#F59E0B" stroke="#F59E0B" />
       ))}
@@ -111,7 +111,7 @@ export default function Testimonials() {
   const reviewCard = (item, key) => (
     <div
       key={key}
-      className="review-card"
+      className="review-card text-center text-lg-start"
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: '12px',
@@ -139,7 +139,7 @@ export default function Testimonials() {
         </p>
       </div>
       <div
-        className="d-flex align-items-center gap-3 pt-3"
+        className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
         style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}
       >
         <div
