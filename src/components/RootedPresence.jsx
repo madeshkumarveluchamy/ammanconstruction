@@ -10,8 +10,7 @@ export default function RootedPresence({ onExplorePresence }) {
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
-        minHeight: '620px',
-        padding: '90px 0',
+        padding: 'clamp(56px, 7vw, 90px) 0',
       }}
     >
       {/* Subtle warm wash overlay */}

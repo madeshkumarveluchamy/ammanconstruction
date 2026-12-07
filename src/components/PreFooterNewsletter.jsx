@@ -26,7 +26,7 @@ export default function PreFooterNewsletter() {
       <div className="container-custom">
         <div className="row align-items-center g-4 justify-content-between text-center text-lg-start">
           {/* Left: Mission & ISO Badge */}
-          <div className="col-12 col-lg-6">
+          <div className="col-12 col-lg-6 mobile-center-content">
             <p 
               className="mb-3 fw-light mx-auto mx-lg-0"
               style={{

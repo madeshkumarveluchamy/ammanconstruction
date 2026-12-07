@@ -66,9 +66,9 @@ export default function Navbar({ currentPage = 'home', onNavigate, onBookCall })
               SERVICES
             </a>
             <a
-              href="/#projects"
-              onClick={(e) => handleLinkClick(e, 'home', 'projects')}
-              className="nav-link-custom"
+              href="/projects"
+              onClick={(e) => handleLinkClick(e, 'projects')}
+              className={`nav-link-custom ${currentPage === 'projects' ? 'active' : ''}`}
             >
               PROJECTS
             </a>
@@ -137,9 +137,9 @@ export default function Navbar({ currentPage = 'home', onNavigate, onBookCall })
                 SERVICES
               </a>
               <a
-                href="/#projects"
-                className="nav-link-custom"
-                onClick={(e) => handleLinkClick(e, 'home', 'projects')}
+                href="/projects"
+                className={`nav-link-custom ${currentPage === 'projects' ? 'active' : ''}`}
+                onClick={(e) => handleLinkClick(e, 'projects')}
               >
                 PROJECTS
               </a>

@@ -15,6 +15,7 @@ import BookingModal from './components/BookingModal';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import ServicesPage from './components/ServicesPage';
+import ProjectsPage from './components/ProjectsPage';
 
 function getPageFromLocation() {
   if (typeof window === 'undefined') return 'home';
@@ -28,6 +29,9 @@ function getPageFromLocation() {
   }
   if (path === '/services' || path.startsWith('/services/') || hash === '#/services') {
     return 'services';
+  }
+  if (path === '/projects' || path.startsWith('/projects/') || hash === '#/projects') {
+    return 'projects';
   }
   return 'home';
 }
@@ -53,9 +57,11 @@ export default function App() {
           ? '/contact'
           : targetPage === 'services'
             ? '/services'
-            : sectionId
-              ? `/#${sectionId}`
-              : '/';
+            : targetPage === 'projects'
+              ? '/projects'
+              : sectionId
+                ? `/#${sectionId}`
+                : '/';
     if (window.location.pathname + window.location.hash !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
@@ -98,6 +104,8 @@ export default function App() {
           <ContactPage />
         ) : currentPage === 'services' ? (
           <ServicesPage onBookCall={handleOpenBooking} />
+        ) : currentPage === 'projects' ? (
+          <ProjectsPage onBookCall={handleOpenBooking} />
         ) : (
           <>
             {/* 2. Hero Section */}

@@ -65,7 +65,7 @@ export default function AboutTeam() {
             {teamMembers.map((member) => (
               <div
                 key={member.id}
-                className="overflow-hidden"
+                className="about-team-card overflow-hidden"
                 style={{
                   borderRadius: '8px',
                   aspectRatio: '3 / 3.7',

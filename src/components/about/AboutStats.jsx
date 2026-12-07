@@ -59,6 +59,7 @@ export default function AboutStats() {
         >
           {statsData.map((stat, index) => {
             const chars = stat.value.split('');
+            let numericDigitIdx = 0;
             return (
               <div key={index} className="col-6 col-md-3 d-flex flex-column align-items-center">
                 <div
@@ -71,21 +72,33 @@ export default function AboutStats() {
                     letterSpacing: '-0.02em',
                   }}
                 >
-                  {chars.map((char, idx) =>
-                    !isNaN(parseInt(char, 10)) ? (
-                      <RollingDigit
-                        key={idx}
-                        target={parseInt(char, 10)}
-                        direction={stat.direction}
-                        isAnimated={isAnimated}
-                        delay={stat.delay + idx * 0.08}
-                      />
-                    ) : (
+                  {chars.map((char, idx) => {
+                    if (!isNaN(parseInt(char, 10))) {
+                      const digitDirection =
+                        numericDigitIdx % 2 === 0
+                          ? stat.direction
+                          : stat.direction === 'up'
+                            ? 'down'
+                            : 'up';
+                      numericDigitIdx += 1;
+
+                      return (
+                        <RollingDigit
+                          key={idx}
+                          target={parseInt(char, 10)}
+                          direction={digitDirection}
+                          isAnimated={isAnimated}
+                          delay={stat.delay}
+                          duration={2.0}
+                        />
+                      );
+                    }
+                    return (
                       <span key={idx} style={{ padding: '0 1px' }}>
                         {char}
                       </span>
-                    )
-                  )}
+                    );
+                  })}
                   {stat.isMillion ? (
                     <span
                       className="ms-1 ms-sm-2 fw-normal"

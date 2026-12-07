@@ -54,7 +54,7 @@ export default function Footer({ onNavigate }) {
             <div className="d-flex flex-column align-items-center align-items-lg-start gap-2" style={{ fontSize: '15px', fontFamily: 'var(--font-body)' }}>
               <a 
                 href="mailto:theammanconstruction@gmail.com" 
-                className="d-inline-flex align-items-center gap-2 text-decoration-none"
+                className="d-inline-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2 text-decoration-none text-break"
                 style={{ color: 'rgba(255, 255, 255, 0.88)', transition: 'color 0.2s ease' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.88)')}
@@ -123,8 +123,8 @@ export default function Footer({ onNavigate }) {
               </li>
               <li>
                 <a 
-                  href="/#projects" 
-                  onClick={(e) => handleNav(e, 'home', 'projects')}
+                  href="/projects" 
+                  onClick={(e) => handleNav(e, 'projects')}
                   className="text-decoration-none"
                   style={{ color: 'rgba(255, 255, 255, 0.78)', transition: 'color 0.2s ease' }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FC3F04')}

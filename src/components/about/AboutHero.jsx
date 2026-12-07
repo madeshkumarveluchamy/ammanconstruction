@@ -20,7 +20,7 @@ export default function AboutHero() {
     >
       <div className="container-custom flex-grow-1 d-flex flex-column justify-content-center my-auto">
         <div className="row">
-          <div className="col-12 col-lg-8 col-xl-7 text-center text-lg-start">
+          <div className="col-12 col-lg-8 col-xl-7 mobile-center-content text-center text-lg-start">
             {/* Top Glass Badge */}
             <div className="mb-3 mb-md-4 d-flex justify-content-center justify-content-lg-start">
               <span

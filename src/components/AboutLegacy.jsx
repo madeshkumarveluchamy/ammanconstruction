@@ -62,8 +62,8 @@ export default function AboutLegacy({ onLearnMore }) {
                   alt="Crafting a legacy in Kodaikanal hills" 
                   className="img-fluid w-100 d-block"
                   style={{
-                    minHeight: '340px',
-                    maxHeight: '480px',
+                    aspectRatio: '16 / 11',
+                    maxHeight: '460px',
                     objectFit: 'cover',
                     transition: 'transform 0.5s ease',
                   }}

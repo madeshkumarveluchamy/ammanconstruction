@@ -20,7 +20,7 @@ export default function ServicesPage({ onBookCall }) {
   };
 
   return (
-    <>
+    <div className="services-page">
       <ServicesHero />
       <ServicesDisciplines onExploreDivision={scrollToDivision} />
       <ServicesApproach />
@@ -33,6 +33,6 @@ export default function ServicesPage({ onBookCall }) {
         onSelectProject={(project) => onBookCall && onBookCall(`Project: ${project.tag}`)}
       />
       <PreFooterNewsletter />
-    </>
+    </div>
   );
 }

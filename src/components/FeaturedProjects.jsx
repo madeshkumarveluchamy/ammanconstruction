@@ -30,8 +30,8 @@ export default function FeaturedProjects({ onSelectProject }) {
       id="projects" 
       style={{ 
         backgroundColor: '#FBF1E6',
-        paddingTop: 'clamp(90px, 8vw, 140px)', /* Distinct, generous gap above featured projects */
-        paddingBottom: '90px'
+        paddingTop: 'clamp(64px, 8vw, 130px)',
+        paddingBottom: 'clamp(56px, 7vw, 90px)'
       }}
     >
       <div className="container-custom">

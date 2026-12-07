@@ -37,9 +37,8 @@ export default function HowWeApproach() {
         backgroundSize: 'cover',
         backgroundPosition: 'right top',
         backgroundRepeat: 'no-repeat',
-        minHeight: '660px',
-        paddingTop: '80px',
-        paddingBottom: '80px',
+        paddingTop: 'clamp(56px, 7vw, 80px)',
+        paddingBottom: 'clamp(56px, 7vw, 80px)',
       }}
     >
       <div className="container-custom position-relative z-1">
@@ -158,7 +157,7 @@ export default function HowWeApproach() {
 
                   {/* Step Description */}
                   <p 
-                    className="mb-0 text-secondary"
+                    className="mb-0 mx-auto text-secondary text-center"
                     style={{
                       fontFamily: 'var(--font-body)',
                       fontSize: '14.5px',

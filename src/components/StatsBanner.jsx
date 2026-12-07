@@ -13,6 +13,7 @@ function CounterColumn({
   isMillion = false,
 }) {
   const parts = value.toString().split('');
+  let numericDigitIdx = 0;
 
   return (
     <div 
@@ -20,10 +21,10 @@ function CounterColumn({
     >
       {/* Number Row with Rolling Animation (Clean sans font) */}
       <div 
-        className="fw-bold mb-1 d-inline-flex align-items-baseline justify-content-center"
+        className="fw-bold mb-1 d-inline-flex flex-wrap align-items-baseline justify-content-center"
         style={{
           fontFamily: 'var(--font-body)',
-          fontSize: 'clamp(2.1rem, 3.8vw, 3.375rem)',
+          fontSize: 'clamp(1.75rem, 3.8vw, 3.375rem)',
           lineHeight: 1.1,
           color: '#000000',
           letterSpacing: '-0.02em',
@@ -31,13 +32,22 @@ function CounterColumn({
       >
         {parts.map((char, idx) => {
           if (!isNaN(parseInt(char, 10))) {
+            const digitDirection =
+              numericDigitIdx % 2 === 0
+                ? direction
+                : direction === 'up'
+                  ? 'down'
+                  : 'up';
+            numericDigitIdx += 1;
+
             return (
               <RollingDigit 
                 key={idx}
                 target={parseInt(char, 10)}
-                direction={direction}
+                direction={digitDirection}
                 isAnimated={isAnimated}
-                delay={delay + idx * 0.08}
+                delay={delay}
+                duration={2.0}
               />
             );
           } else {
@@ -147,8 +157,8 @@ export default function StatsBanner() {
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
-          minHeight: '400px',
-          padding: '80px 16px',
+          minHeight: 'clamp(260px, 38vw, 400px)',
+          padding: 'clamp(40px, 6vw, 80px) 16px',
         }}
       >
         {/* Subtle Contrast Wash */}

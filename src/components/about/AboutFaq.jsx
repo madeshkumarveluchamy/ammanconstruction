@@ -4,33 +4,33 @@ import { Plus, Minus } from 'lucide-react';
 const faqs = [
   {
     id: 1,
-    question: 'Do you provide customized solutions for different space requirements?',
+    question: 'Do you handle complete turnkey construction from design to key handover?',
     answer:
-      'Yes. Every home, hill villa, and commercial building is custom-engineered for your plot slope, climate conditions, Vastu alignment, and spatial lifestyle requirements.',
+      'Yes. We deliver end-to-end turnkey construction covering topographic LiDAR site surveys, architectural and Vastu-compliant planning, HACA and municipal sanctions, structural civil engineering, handcrafted Palani granite masonry, timber joinery, and final interior finishes.',
   },
   {
     id: 2,
-    question: 'Do you provide customized solutions for different space requirements?',
+    question: 'How do you ensure structural stability on steep Kodaikanal hillside plots?',
     answer:
-      'From compact hillside cottages to multi-level institutional complexes, our architects and structural engineers tailor floor plans, materials, and finishes to your exact brief.',
+      'Before any excavation begins, our civil engineers conduct soil bearing and slope gradient analysis. Every structure is anchored with stepped bedrock strip footings or micropiles, backed by dry-packed and reinforced stone retaining walls and sub-surface French storm drainage.',
   },
   {
     id: 3,
-    question: 'How do your products contribute to the "mood" of my home?',
+    question: 'Do you assist with Kodaikanal Municipality and HACA building approvals?',
     answer:
-      'We pair natural Palani granite, warm seasoned timber, daylight-oriented openings, and thermal insulation so interiors feel serene, warm, and naturally connected to the surrounding hills.',
+      'Yes. Our regulatory liaison team manages the complete statutory sanction workflow—including Kodaikanal Municipality permits, Hill Area Conservation Authority (HACA) clearances, contour planning documentation, and environmental compliance approvals.',
   },
   {
     id: 4,
-    question: 'What sets your interior solutions apart from traditional windows and doors?',
+    question: 'How can outstation or NRI homeowners monitor site construction progress?',
     answer:
-      'Our joinery and window systems use seasoned, moisture-resistant hardwoods and weather-sealed framing engineered specifically for Kodaikanal’s mist, heavy monsoons, and cool evenings.',
+      'Every project follows a transparent milestone-based billing schedule supported by weekly geo-tagged photo reports, aerial drone walkthroughs, material test certificates, and stage-wise engineering sign-offs.',
   },
   {
     id: 5,
-    question: 'What kind of maintenance is required ?',
+    question: 'What is the typical construction timeline and structural warranty?',
     answer:
-      'Minimal seasonal care. Our exterior stone coursing, lime-stabilized plasters, and treated timber finishes are selected to withstand mountain weather with only periodic protective oiling or inspection.',
+      'Independent mountain homes and boutique estates typically take 10 to 16 months depending on terrain access, built-up area, and monsoon windows. Every handover includes a 300-point quality inspection and a 10-year structural and waterproofing warranty.',
   },
 ];
 

@@ -159,7 +159,7 @@ export default function ContactEnquiry() {
             </div>
 
             {/* Right Column: Enquiry Form */}
-            <div className="col-12 col-lg-7 d-flex flex-column">
+            <div className="col-12 col-lg-7 d-flex flex-column mobile-center-content">
               <form onSubmit={handleSubmit} className="h-100 d-flex flex-column justify-content-between text-center text-lg-start">
                   <div className="row g-3 g-md-4">
                     {/* Full Name */}
@@ -351,7 +351,7 @@ export default function ContactEnquiry() {
                         lineHeight: 1.3,
                       }}
                     >
-                      <span className="text-start">
+                      <span className="text-center text-sm-start">
                         SEND
                         <br />
                         ENQUIRY

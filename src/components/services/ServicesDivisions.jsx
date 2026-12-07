@@ -152,174 +152,175 @@ export default function ServicesDivisions({ onEstimate, onBrochure }) {
           </p>
         </div>
 
-        {/* 7 Alternating Division Cards */}
-        <div className="d-flex flex-column" style={{ gap: 'clamp(24px, 3.5vw, 36px)' }}>
+        {/* 7 Overlapping Sticky Division Cards */}
+        <div className="services-stack-list">
           {divisions.map((divItem, index) => {
             const isImageLeft = index % 2 === 0;
+            const isLast = index === divisions.length - 1;
             return (
-              <div
-                key={divItem.id}
-                id={divItem.id}
-                className="bg-white"
-                style={{
-                  borderRadius: '8px',
-                  padding: 'clamp(22px, 3.8vw, 44px)',
-                  boxShadow: '0 6px 24px rgba(20, 24, 31, 0.04)',
-                  scrollMarginTop: '100px',
-                }}
-              >
-                <div className="row g-4 g-lg-5 align-items-center">
-                  {/* Image Column */}
-                  <div className={`col-12 col-lg-6 ${isImageLeft ? 'order-lg-1' : 'order-lg-2'}`}>
-                    <div
-                      className="overflow-hidden mx-auto"
-                      style={{
-                        borderRadius: '4px',
-                        boxShadow: '0 10px 26px rgba(20, 24, 31, 0.08)',
-                      }}
-                    >
-                      <img
-                        src={divItem.image}
-                        alt={divItem.alt}
-                        className="w-100 d-block"
+              <React.Fragment key={divItem.id}>
+                {/* Non-sticky anchor preserves true scroll position for EXPLORE DETAILS links */}
+                <span
+                  id={divItem.id}
+                  className="services-stack-anchor"
+                  aria-hidden="true"
+                />
+
+                <div
+                  className={`services-stack-card${isLast ? ' is-last' : ''}`}
+                  style={{
+                    zIndex: index + 1,
+                  }}
+                >
+                  <div className="row g-3 g-lg-5 align-items-center">
+                    {/* Image Column */}
+                    <div className={`col-12 col-lg-6 ${isImageLeft ? 'order-lg-1' : 'order-lg-2'}`}>
+                      <div
+                        className="overflow-hidden mx-auto"
                         style={{
-                          aspectRatio: '16 / 10.5',
-                          objectFit: 'cover',
-                          transition: 'transform 0.45s ease',
+                          borderRadius: '4px',
+                          boxShadow: '0 10px 26px rgba(20, 24, 31, 0.08)',
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.03)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                      />
+                      >
+                        <img
+                          src={divItem.image}
+                          alt={divItem.alt}
+                          className="w-100 d-block services-division-img"
+                          style={{
+                            transition: 'transform 0.45s ease',
+                          }}
+                          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.03)')}
+                          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Content Column */}
-                  <div
-                    className={`col-12 col-lg-6 mobile-center-content text-center text-lg-start ${
-                      isImageLeft ? 'order-lg-2' : 'order-lg-1'
-                    }`}
-                  >
-                    <div className={isImageLeft ? 'ps-lg-2' : 'pe-lg-2'}>
-                      {/* Division Pill Tag */}
-                      <span
-                        className="d-inline-block text-uppercase fw-bold px-3 py-1 rounded-1 mb-3"
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '10.5px',
-                          letterSpacing: '0.08em',
-                          backgroundColor: 'rgba(252, 63, 4, 0.08)',
-                          color: 'var(--color-primary-orange)',
-                        }}
-                      >
-                        {divItem.badge}
-                      </span>
-
-                      {/* Division Title */}
-                      <h3
-                        className="fw-bold text-uppercase mb-3"
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: 'clamp(1.2rem, 1.9vw, 1.55rem)',
-                          lineHeight: 1.28,
-                          color: '#111827',
-                        }}
-                      >
-                        {divItem.title}
-                      </h3>
-
-                      {/* Division Description */}
-                      <p
-                        className="mb-4 mx-auto mx-lg-0"
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '14.5px',
-                          lineHeight: 1.7,
-                          color: '#4B5563',
-                        }}
-                      >
-                        {divItem.description}
-                      </p>
-
-                      {/* Deliverables Grid */}
-                      <div className="mb-4">
+                    {/* Content Column */}
+                    <div
+                      className={`col-12 col-lg-6 mobile-center-content text-center text-lg-start ${
+                        isImageLeft ? 'order-lg-2' : 'order-lg-1'
+                      }`}
+                    >
+                      <div className={isImageLeft ? 'ps-lg-2' : 'pe-lg-2'}>
+                        {/* Division Pill Tag */}
                         <span
-                          className="d-block text-uppercase fw-bold mb-2"
+                          className="d-inline-block text-uppercase fw-bold px-3 py-1 rounded-1 mb-2 mb-lg-3"
                           style={{
                             fontFamily: 'var(--font-body)',
-                            fontSize: '11px',
-                            letterSpacing: '0.07em',
+                            fontSize: '10.5px',
+                            letterSpacing: '0.08em',
+                            backgroundColor: 'rgba(252, 63, 4, 0.08)',
+                            color: 'var(--color-primary-orange)',
+                          }}
+                        >
+                          {divItem.badge}
+                        </span>
+
+                        {/* Division Title */}
+                        <h3
+                          className="fw-bold text-uppercase mb-2 mb-lg-3"
+                          style={{
+                            fontFamily: 'var(--font-body)',
+                            fontSize: 'clamp(1.12rem, 1.9vw, 1.55rem)',
+                            lineHeight: 1.28,
                             color: '#111827',
                           }}
                         >
-                          WHAT WE BUILD &amp; DELIVER:
-                        </span>
+                          {divItem.title}
+                        </h3>
 
-                        <div className="row g-2 text-center text-lg-start">
-                          {divItem.deliverables.map((feat, idx) => (
-                            <div key={idx} className="col-12 col-sm-6">
-                              <div className="d-flex align-items-center align-items-lg-start justify-content-center justify-content-lg-start gap-2">
-                                <CheckCircle2
-                                  size={15}
-                                  color="#FC3F04"
-                                  className="flex-shrink-0"
-                                  style={{ marginTop: '3px' }}
-                                />
-                                <span
-                                  style={{
-                                    fontFamily: 'var(--font-body)',
-                                    fontSize: '13px',
-                                    lineHeight: 1.45,
-                                    color: '#374151',
-                                  }}
-                                >
-                                  {feat}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Dual CTA Buttons */}
-                      <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => onEstimate && onEstimate(divItem.serviceName)}
-                          className="btn-brand-orange text-uppercase"
+                        {/* Division Description */}
+                        <p
+                          className="mb-3 mb-lg-4 mx-auto mx-lg-0 services-division-desc"
                           style={{
-                            padding: '11px 22px',
-                            borderRadius: '4px',
-                            fontSize: '11.5px',
-                            letterSpacing: '0.07em',
-                          }}
-                        >
-                          GET A FREE ESTIMATE
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => onBrochure && onBrochure(divItem.serviceName)}
-                          className="btn border-0 fw-bold text-uppercase"
-                          style={{
-                            backgroundColor: '#F3F1EC',
-                            color: '#14181F',
-                            padding: '11px 22px',
-                            borderRadius: '4px',
                             fontFamily: 'var(--font-body)',
-                            fontSize: '11.5px',
-                            letterSpacing: '0.07em',
-                            transition: 'background-color 0.2s ease',
+                            color: '#4B5563',
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#E7E3DA')}
-                          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#F3F1EC')}
                         >
-                          REQUEST BROCHURE
-                        </button>
+                          {divItem.description}
+                        </p>
+
+                        {/* Deliverables Grid */}
+                        <div className="mb-3 mb-lg-4">
+                          <span
+                            className="d-block text-uppercase fw-bold mb-2"
+                            style={{
+                              fontFamily: 'var(--font-body)',
+                              fontSize: '11px',
+                              letterSpacing: '0.07em',
+                              color: '#111827',
+                            }}
+                          >
+                            WHAT WE BUILD &amp; DELIVER:
+                          </span>
+
+                          <div className="row g-2 text-center text-lg-start">
+                            {divItem.deliverables.map((feat, idx) => (
+                              <div key={idx} className="col-12 col-sm-6">
+                                <div className="d-flex align-items-center align-items-lg-start justify-content-center justify-content-lg-start gap-2">
+                                  <CheckCircle2
+                                    size={15}
+                                    color="#FC3F04"
+                                    className="flex-shrink-0"
+                                    style={{ marginTop: '2px' }}
+                                  />
+                                  <span
+                                    style={{
+                                      fontFamily: 'var(--font-body)',
+                                      fontSize: '13px',
+                                      lineHeight: 1.4,
+                                      color: '#374151',
+                                    }}
+                                  >
+                                    {feat}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Dual CTA Buttons */}
+                        <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2 gap-sm-3 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => onEstimate && onEstimate(divItem.serviceName)}
+                            className="btn-brand-orange text-uppercase"
+                            style={{
+                              padding: '10px 20px',
+                              borderRadius: '4px',
+                              fontSize: '11.5px',
+                              letterSpacing: '0.07em',
+                            }}
+                          >
+                            GET A FREE ESTIMATE
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => onBrochure && onBrochure(divItem.serviceName)}
+                            className="btn border-0 fw-bold text-uppercase"
+                            style={{
+                              backgroundColor: '#F3F1EC',
+                              color: '#14181F',
+                              padding: '10px 20px',
+                              borderRadius: '4px',
+                              fontFamily: 'var(--font-body)',
+                              fontSize: '11.5px',
+                              letterSpacing: '0.07em',
+                              transition: 'background-color 0.2s ease',
+                            }}
+                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#E7E3DA')}
+                            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#F3F1EC')}
+                          >
+                            REQUEST BROCHURE
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </React.Fragment>
             );
           })}
         </div>

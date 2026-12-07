@@ -42,6 +42,8 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
         style={{
           maxWidth: '540px',
           borderRadius: '16px',
+          maxHeight: '92dvh',
+          overflowY: 'auto',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -66,7 +68,7 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
             </p>
           </div>
         ) : (
-          <div>
+          <div className="mobile-center-content text-center text-lg-start">
             <span className="section-tag d-block text-orange mb-1">Get in Touch</span>
             <h3 
               className="fs-4 fw-bold mb-2 text-uppercase"

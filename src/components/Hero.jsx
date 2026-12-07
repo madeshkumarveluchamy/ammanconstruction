@@ -4,22 +4,19 @@ export default function Hero({ onExplore }) {
   return (
     <section 
       id="home" 
-      className="position-relative text-white d-flex flex-column justify-content-between"
+      className="about-hero-full position-relative text-white d-flex flex-column justify-content-between"
       style={{
-        minHeight: '780px',
-        height: '100vh',
-        maxHeight: '920px',
         backgroundImage: `linear-gradient(90deg, rgba(14, 18, 23, 0.8) 0%, rgba(14, 18, 23, 0.58) 46%, rgba(14, 18, 23, 0.2) 100%), url('/assets/hero-bg.webp')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
         backgroundRepeat: 'no-repeat',
-        paddingTop: '140px',
-        paddingBottom: '50px'
+        paddingTop: 'clamp(110px, 15vh, 145px)',
+        paddingBottom: 'clamp(36px, 6vh, 56px)'
       }}
     >
       <div className="container-custom flex-grow-1 d-flex flex-column justify-content-center my-auto">
         <div className="row">
-          <div className="col-12 col-lg-8 col-xl-7 text-center text-lg-start">
+          <div className="col-12 col-lg-8 col-xl-7 mobile-center-content text-center text-lg-start">
             {/* Small Top Badge */}
             <div className="mb-3 mb-md-4 d-flex justify-content-center justify-content-lg-start">
               <span 
