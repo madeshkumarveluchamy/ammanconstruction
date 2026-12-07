@@ -107,28 +107,32 @@ export default function AboutFaq() {
                 >
                   <span className="flex-grow-1 text-center text-lg-start">{item.question}</span>
                   <span
-                    className="d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                    style={{ color: '#14181F' }}
+                    className={`d-inline-flex align-items-center justify-content-center flex-shrink-0 faq-icon${isOpen ? ' is-open' : ''}`}
+                    style={{ color: isOpen ? '#FC3F04' : '#14181F' }}
                   >
-                    {isOpen ? <Minus size={18} strokeWidth={1.75} /> : <Plus size={18} strokeWidth={1.75} />}
+                    {isOpen ? <Minus size={18} strokeWidth={1.9} /> : <Plus size={18} strokeWidth={1.75} />}
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    className="text-center text-lg-start"
-                    style={{
-                      padding: '0 clamp(16px, 2.8vw, 26px) clamp(16px, 2.2vw, 20px)',
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '14.5px',
-                      lineHeight: 1.7,
-                      color: '#4B5563',
-                      animation: 'fadeIn 0.2s ease-in-out',
-                    }}
-                  >
-                    {item.answer}
+                <div
+                  className={`faq-answer-collapse${isOpen ? ' is-open' : ''}`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="faq-answer-inner">
+                    <div
+                      className="text-center text-lg-start faq-answer-body"
+                      style={{
+                        padding: '0 clamp(16px, 2.8vw, 26px) clamp(16px, 2.2vw, 20px)',
+                        fontFamily: 'var(--font-body)',
+                        fontSize: '14.5px',
+                        lineHeight: 1.7,
+                        color: '#4B5563',
+                      }}
+                    >
+                      {item.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

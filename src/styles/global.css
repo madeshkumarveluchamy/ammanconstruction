@@ -613,3 +613,346 @@ div[style*="backgroundImage"] {
 .projects-page #projects-assurance.section-py {
   padding-bottom: clamp(56px, 5.5vw, 76px);
 }
+
+/* ═══════════════════════════════════════════════
+   Full-Screen Mountain Sunrise Entry Gate
+   ═══════════════════════════════════════════════ */
+
+.entry-gate-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 3000;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #14181F;
+  user-select: none;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entry-gate-screen.is-hovering {
+    cursor: none;
+  }
+}
+
+.entry-gate-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+.entry-gate-bg-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(18px) brightness(0.92);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.entry-gate-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+/* On narrow portrait phones, blend full-width crisp artwork seamlessly so the logo is never cropped */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .entry-gate-image {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 10%,
+      rgba(0, 0, 0, 1) 24%,
+      rgba(0, 0, 0, 1) 76%,
+      transparent 90%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 10%,
+      rgba(0, 0, 0, 1) 24%,
+      rgba(0, 0, 0, 1) 76%,
+      transparent 90%
+    );
+  }
+}
+
+.entry-gate-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 248, 240, 0.14) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.entry-gate-screen.is-hovering .entry-gate-image,
+.entry-gate-screen:focus-visible .entry-gate-image {
+  transform: scale(1.022);
+}
+
+.entry-gate-screen.is-hovering .entry-gate-scrim,
+.entry-gate-screen:focus-visible .entry-gate-scrim {
+  opacity: 1;
+}
+
+/* Desktop Floating Cursor Follower Wrapper */
+.entry-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entry-cursor-follower {
+    display: block;
+  }
+}
+
+.entry-cursor-follower .entry-circle-badge {
+  margin-left: -52px;
+  margin-top: -52px;
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entry-cursor-follower.is-active .entry-circle-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.entry-cursor-follower.is-pressed .entry-circle-badge {
+  transform: scale(0.9);
+}
+
+/* Ultra-Light Frosted Airy Round Circle ("CLICK HERE") */
+.entry-circle-badge {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 248, 240, 0.2) 65%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 10px 30px rgba(252, 63, 4, 0.14),
+    inset 0 1px 6px rgba(255, 255, 255, 0.55);
+}
+
+.entry-circle-orbit {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  animation: entryOrbitSpin 12s linear infinite;
+  pointer-events: none;
+}
+
+.entry-circle-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  color: #FFFFFF;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes entryOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Touch devices & keyboard focus fallback circle */
+.entry-touch-cta {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(32px, 8vh, 64px);
+  transform: translateX(-50%);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.entry-gate-screen:focus-visible .entry-touch-cta {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .entry-touch-cta {
+    opacity: 1;
+  }
+
+  .entry-circle-badge--touch {
+    width: 98px;
+    height: 98px;
+    animation: entryPulseGlow 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes entryPulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 8px 24px rgba(252, 63, 4, 0.16),
+      inset 0 1px 6px rgba(255, 255, 255, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 12px 34px rgba(252, 63, 4, 0.34),
+      inset 0 1px 8px rgba(255, 255, 255, 0.72);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Testimonials Smooth Right-to-Left Train Marquee
+   ═══════════════════════════════════════════════ */
+
+.testimonials-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 24px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 3%,
+    #000000 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 3%,
+    #000000 97%,
+    transparent 100%
+  );
+}
+
+.testimonials-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+}
+
+.testimonials-marquee-item {
+  flex: 0 0 auto;
+  width: clamp(268px, 78vw, 320px);
+  margin-right: 24px;
+}
+
+@media (min-width: 576px) {
+  .testimonials-marquee-item {
+    width: 340px;
+  }
+}
+
+@media (min-width: 992px) {
+  .testimonials-marquee-item {
+    width: 365px;
+  }
+}
+
+.testimonials-marquee-item .review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(20, 24, 31, 0.1) !important;
+}
+
+.testimonials-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #FC3F04;
+  background-color: transparent;
+  color: #FC3F04;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.testimonials-nav-btn:hover {
+  background-color: #FC3F04;
+  color: #FFFFFF;
+}
+
+/* ═══════════════════════════════════════════════
+   Smooth FAQ Accordion Open / Close Transition
+   ═══════════════════════════════════════════════ */
+
+.faq-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.faq-icon.is-open {
+  transform: rotate(180deg);
+}
+
+.faq-answer-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.faq-answer-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-answer-body {
+  transform: translateY(-6px);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-answer-collapse.is-open .faq-answer-body {
+  transform: translateY(0);
+}

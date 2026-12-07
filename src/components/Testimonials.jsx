@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const reviews = [
@@ -32,6 +32,9 @@ const reviews = [
   },
 ];
 
+// Duplicate list once so the horizontal marquee loops seamlessly with zero jump
+const marqueeReviews = [...reviews, ...reviews];
+
 function StarRating() {
   return (
     <div className="d-flex align-items-center justify-content-center justify-content-lg-start gap-1 mb-3">
@@ -42,147 +45,83 @@ function StarRating() {
   );
 }
 
+/**
+ * Continuous right-to-left train-motion testimonials track.
+ * Smoothly glides via requestAnimationFrame, pauses immediately when hovering
+ * over any review card, and automatically resumes when the cursor leaves.
+ */
 export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [direction, setDirection] = useState('next');
-  const autoIntervalRef = useRef(null);
-  const resumeTimeoutRef = useRef(null);
+  const trackRef = useRef(null);
+  const offsetRef = useRef(0);
+  const targetNudgeRef = useRef(0);
+  const isPausedRef = useRef(false);
+  const lastTimeRef = useRef(null);
+  const rafRef = useRef(null);
 
-  const goTo = useCallback((idx, dir = 'next') => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setDirection(dir);
-    setTimeout(() => {
-      setActiveIndex(idx);
-      setIsAnimating(false);
-    }, 320);
-  }, [isAnimating]);
-
-  const goPrev = () => {
-    const idx = (activeIndex - 1 + reviews.length) % reviews.length;
-    goTo(idx, 'prev');
-  };
-
-  const goNext = useCallback(() => {
-    const idx = (activeIndex + 1) % reviews.length;
-    goTo(idx, 'next');
-  }, [activeIndex, goTo]);
-
-  // Function to start auto-advance interval
-  const startAuto = () => {
-    clearInterval(autoIntervalRef.current);
-    autoIntervalRef.current = setInterval(() => {
-      goNext();
-    }, 5000);
-  };
-
-  // Auto-advance every 5 seconds
   useEffect(() => {
-    startAuto();
-    return () => {
-      clearInterval(autoIntervalRef.current);
-      if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    const speedPxPerSec = 52; // Smooth, comfortable continuous train speed
+
+    const step = (timestamp) => {
+      if (lastTimeRef.current === null) {
+        lastTimeRef.current = timestamp;
+      }
+      const dt = Math.min((timestamp - lastTimeRef.current) / 1000, 0.05);
+      lastTimeRef.current = timestamp;
+
+      const track = trackRef.current;
+      if (track) {
+        const halfWidth = track.scrollWidth / 2;
+
+        if (!isPausedRef.current) {
+          offsetRef.current -= speedPxPerSec * dt;
+        }
+
+        // Smoothly apply any manual arrow step nudges
+        if (Math.abs(targetNudgeRef.current) > 0.4) {
+          const delta = targetNudgeRef.current * 0.14;
+          offsetRef.current += delta;
+          targetNudgeRef.current -= delta;
+        } else if (targetNudgeRef.current !== 0) {
+          offsetRef.current += targetNudgeRef.current;
+          targetNudgeRef.current = 0;
+        }
+
+        // Seamless infinite loop wrapping
+        if (halfWidth > 0) {
+          while (offsetRef.current <= -halfWidth) {
+            offsetRef.current += halfWidth;
+          }
+          while (offsetRef.current > 0) {
+            offsetRef.current -= halfWidth;
+          }
+        }
+
+        track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+      }
+
+      rafRef.current = requestAnimationFrame(step);
     };
-  }, [goNext]);
 
-  // Pause auto-advance on any user interaction and resume after idle
-  const pauseAuto = () => {
-    // Clear existing interval
-    clearInterval(autoIntervalRef.current);
-    // Set a timeout to restart after 5 seconds of no interaction
-    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
-    resumeTimeoutRef.current = setTimeout(() => {
-      startAuto();
-    }, 5000);
+    rafRef.current = requestAnimationFrame(step);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const nudgeByCard = (direction) => {
+    const track = trackRef.current;
+    const firstCard = track?.firstElementChild;
+    const stepSize = firstCard ? firstCard.getBoundingClientRect().width + 24 : 360;
+    targetNudgeRef.current += direction === 'next' ? -stepSize : stepSize;
   };
 
-
-  // Visible cards: on desktop show 3, on mobile show 1
-  const getVisibleReviews = () => {
-    const total = reviews.length;
-    return [
-      reviews[activeIndex % total],
-      reviews[(activeIndex + 1) % total],
-      reviews[(activeIndex + 2) % total],
-    ];
+  const handleCardEnter = () => {
+    isPausedRef.current = true;
   };
 
-  const reviewCard = (item, key) => (
-    <div
-      key={key}
-      className="review-card text-center text-lg-start"
-      style={{
-        backgroundColor: '#FFFFFF',
-        borderRadius: '12px',
-        boxShadow: '0 8px 24px rgba(20, 24, 31, 0.07)',
-        padding: '28px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        height: '100%',
-        minHeight: '260px',
-      }}
-    >
-      <div>
-        <StarRating />
-        <p
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '14.5px',
-            lineHeight: 1.72,
-            color: '#4B5563',
-            marginBottom: '20px',
-          }}
-        >
-          {item.text}
-        </p>
-      </div>
-      <div
-        className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
-        style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}
-      >
-        <div
-          style={{
-            width: '46px',
-            height: '46px',
-            borderRadius: '50%',
-            overflow: 'hidden',
-            flexShrink: 0,
-            border: '1.5px solid #FC3F04',
-          }}
-        >
-          <img
-            src={item.avatar}
-            alt={item.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        </div>
-        <div>
-          <h4
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '15px',
-              fontWeight: 700,
-              color: '#14181F',
-              margin: 0,
-            }}
-          >
-            {item.name}
-          </h4>
-          <span
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '13px',
-              color: '#6B7280',
-            }}
-          >
-            {item.location}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
+  const handleCardLeave = () => {
+    isPausedRef.current = false;
+  };
 
   return (
     <section
@@ -192,7 +131,7 @@ export default function Testimonials() {
     >
       <div className="container-custom">
         {/* Centered Header */}
-        <div className="text-center mb-5">
+        <div className="text-center mb-4 mb-lg-5">
           <span className="section-tag d-block">Reviews</span>
           <h2 className="section-title mb-3">
             WHAT OUR <span className="text-orange">CLIENTS SAY</span>
@@ -205,187 +144,114 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* ── DESKTOP: 3 cards visible ── */}
-        <div className="d-none d-lg-block position-relative">
-          <div
-            className="row g-4"
-            style={{
-              opacity: isAnimating ? 0 : 1,
-              transform: isAnimating
-                ? direction === 'next'
-                  ? 'translateX(-24px)'
-                  : 'translateX(24px)'
-                : 'translateX(0)',
-              transition: 'opacity 0.32s ease, transform 0.32s ease',
-            }}
-          >
-            {getVisibleReviews().map((item, i) => (
-              <div key={`${item.id}-${activeIndex}-${i}`} className="col-lg-4">
-                {reviewCard(item, i)}
+        {/* Continuous Right-to-Left Train Marquee Viewport */}
+        <div className="testimonials-marquee-viewport">
+          <div ref={trackRef} className="testimonials-marquee-track">
+            {marqueeReviews.map((item, idx) => (
+              <div key={`${item.id}-${idx}`} className="testimonials-marquee-item">
+                <div
+                  className="review-card text-center text-lg-start"
+                  onMouseEnter={handleCardEnter}
+                  onMouseLeave={handleCardLeave}
+                  onTouchStart={handleCardEnter}
+                  onTouchEnd={handleCardLeave}
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: '12px',
+                    boxShadow: '0 8px 24px rgba(20, 24, 31, 0.06)',
+                    border: '1px solid rgba(20, 24, 31, 0.05)',
+                    padding: 'clamp(22px, 2.8vw, 28px)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    height: '100%',
+                    minHeight: '268px',
+                    transition: 'transform 0.28s ease, box-shadow 0.28s ease',
+                  }}
+                >
+                  <div>
+                    <StarRating />
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-body)',
+                        fontSize: '14.5px',
+                        lineHeight: 1.72,
+                        color: '#4B5563',
+                        marginBottom: '20px',
+                      }}
+                    >
+                      {item.text}
+                    </p>
+                  </div>
+
+                  <div
+                    className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
+                    style={{ borderTop: '1px solid rgba(0, 0, 0, 0.06)' }}
+                  >
+                    <div
+                      style={{
+                        width: '46px',
+                        height: '46px',
+                        borderRadius: '50%',
+                        overflow: 'hidden',
+                        flexShrink: 0,
+                        border: '1.5px solid #FC3F04',
+                      }}
+                    >
+                      <img
+                        src={item.avatar}
+                        alt={item.name}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                    <div>
+                      <h4
+                        style={{
+                          fontFamily: 'var(--font-body)',
+                          fontSize: '15px',
+                          fontWeight: 700,
+                          color: '#14181F',
+                          margin: 0,
+                        }}
+                      >
+                        {item.name}
+                      </h4>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-body)',
+                          fontSize: '13px',
+                          color: '#6B7280',
+                        }}
+                      >
+                        {item.location}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-
-          {/* Desktop Nav Arrows */}
-          <div className="d-flex align-items-center justify-content-center gap-3 mt-5">
-            <button
-              onClick={goPrev}
-              aria-label="Previous reviews"
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                border: '1.5px solid #FC3F04',
-                backgroundColor: 'transparent',
-                color: '#FC3F04',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#FC3F04';
-                e.currentTarget.style.color = '#fff';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#FC3F04';
-              }}
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            {/* Dot Indicators */}
-            <div className="d-flex gap-2">
-              {reviews.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goTo(i, i > activeIndex ? 'next' : 'prev')}
-                  aria-label={`Go to review ${i + 1}`}
-                  style={{
-                    width: i === activeIndex ? '28px' : '8px',
-                    height: '8px',
-                    borderRadius: '99px',
-                    border: 'none',
-                    padding: 0,
-                    backgroundColor: i === activeIndex ? '#FC3F04' : '#D1C9BF',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                  }}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={goNext}
-              aria-label="Next reviews"
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '50%',
-                border: '1.5px solid #FC3F04',
-                backgroundColor: 'transparent',
-                color: '#FC3F04',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#FC3F04';
-                e.currentTarget.style.color = '#fff';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#FC3F04';
-              }}
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
         </div>
 
-        {/* ── MOBILE: 1 card visible, centered ── */}
-        <div className="d-lg-none">
-          <div
-            style={{
-              opacity: isAnimating ? 0 : 1,
-              transform: isAnimating
-                ? direction === 'next'
-                  ? 'translateX(-20px)'
-                  : 'translateX(20px)'
-                : 'translateX(0)',
-              transition: 'opacity 0.32s ease, transform 0.32s ease',
-              maxWidth: '480px',
-              margin: '0 auto',
-            }}
+        {/* Manual Prev / Next Step Controls */}
+        <div className="d-flex align-items-center justify-content-center gap-3 mt-4">
+          <button
+            type="button"
+            onClick={() => nudgeByCard('prev')}
+            aria-label="Scroll reviews left"
+            className="testimonials-nav-btn"
           >
-            {reviewCard(reviews[activeIndex], activeIndex)}
-          </div>
+            <ChevronLeft size={20} />
+          </button>
 
-          {/* Mobile Nav */}
-          <div className="d-flex align-items-center justify-content-center gap-3 mt-4">
-            <button
-              onClick={goPrev}
-              aria-label="Previous review"
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                border: '1.5px solid #FC3F04',
-                backgroundColor: 'transparent',
-                color: '#FC3F04',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            {/* Dots */}
-            <div className="d-flex gap-2">
-              {reviews.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goTo(i, i > activeIndex ? 'next' : 'prev')}
-                  aria-label={`Review ${i + 1}`}
-                  style={{
-                    width: i === activeIndex ? '24px' : '8px',
-                    height: '8px',
-                    borderRadius: '99px',
-                    border: 'none',
-                    padding: 0,
-                    backgroundColor: i === activeIndex ? '#FC3F04' : '#D1C9BF',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                  }}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={goNext}
-              aria-label="Next review"
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '50%',
-                border: '1.5px solid #FC3F04',
-                backgroundColor: 'transparent',
-                color: '#FC3F04',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => nudgeByCard('next')}
+            aria-label="Scroll reviews right"
+            className="testimonials-nav-btn"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
       </div>
     </section>

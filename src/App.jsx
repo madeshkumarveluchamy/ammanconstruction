@@ -16,6 +16,7 @@ import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import ServicesPage from './components/ServicesPage';
 import ProjectsPage from './components/ProjectsPage';
+import EntryGate from './components/EntryGate';
 
 function getPageFromLocation() {
   if (typeof window === 'undefined') return 'home';
@@ -37,6 +38,7 @@ function getPageFromLocation() {
 }
 
 export default function App() {
+  const [hasEntered, setHasEntered] = useState(() => getPageFromLocation() !== 'home');
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Residential Construction');
   const [currentPage, setCurrentPage] = useState(getPageFromLocation);
@@ -87,6 +89,16 @@ export default function App() {
   const handleCloseBooking = () => {
     setModalOpen(false);
   };
+
+  const handleEnterSite = useCallback(() => {
+    setHasEntered(true);
+    setCurrentPage('home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  if (!hasEntered) {
+    return <EntryGate onEnter={handleEnterSite} />;
+  }
 
   return (
     <div className="d-flex flex-column min-vh-100 position-relative">

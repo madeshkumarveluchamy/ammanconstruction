@@ -53,7 +53,7 @@ export default function AboutHero() {
                 color: '#FFFFFF',
               }}
             >
-              SPACES FOR A<br />
+              SPACES FOR <br />
               <span style={{ color: 'var(--color-primary-orange)' }}>
                 BETTER TOMMOROW
               </span>
