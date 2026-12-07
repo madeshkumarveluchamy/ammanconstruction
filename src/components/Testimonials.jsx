@@ -32,8 +32,9 @@ const reviews = [
   },
 ];
 
-// Duplicate list once so the horizontal marquee loops seamlessly with zero jump
-const marqueeReviews = [...reviews, ...reviews];
+// Repeat base sequence so one loop half exceeds even 2560px+ ultrawide screens
+const baseReviews = [...reviews, ...reviews];
+const marqueeReviews = [...baseReviews, ...baseReviews];
 
 function StarRating() {
   return (
@@ -143,97 +144,99 @@ export default function Testimonials() {
             Trusted by homeowners and developers across Kodaikanal for over 37 years of exceptional craftsmanship.
           </p>
         </div>
+      </div>
 
-        {/* Continuous Right-to-Left Train Marquee Viewport */}
-        <div className="testimonials-marquee-viewport">
-          <div ref={trackRef} className="testimonials-marquee-track">
-            {marqueeReviews.map((item, idx) => (
-              <div key={`${item.id}-${idx}`} className="testimonials-marquee-item">
+      {/* Full-Width Edge-to-Edge Continuous Right-to-Left Train Marquee */}
+      <div className="testimonials-marquee-viewport">
+        <div ref={trackRef} className="testimonials-marquee-track">
+          {marqueeReviews.map((item, idx) => (
+            <div key={`${item.id}-${idx}`} className="testimonials-marquee-item">
+              <div
+                className="review-card text-center text-lg-start"
+                onMouseEnter={handleCardEnter}
+                onMouseLeave={handleCardLeave}
+                onTouchStart={handleCardEnter}
+                onTouchEnd={handleCardLeave}
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: '12px',
+                  boxShadow: '0 8px 24px rgba(20, 24, 31, 0.06)',
+                  border: '1px solid rgba(20, 24, 31, 0.05)',
+                  padding: 'clamp(22px, 2.8vw, 28px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  height: '100%',
+                  minHeight: '268px',
+                  transition: 'transform 0.28s ease, box-shadow 0.28s ease',
+                }}
+              >
+                <div>
+                  <StarRating />
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '14.5px',
+                      lineHeight: 1.72,
+                      color: '#4B5563',
+                      marginBottom: '20px',
+                    }}
+                  >
+                    {item.text}
+                  </p>
+                </div>
+
                 <div
-                  className="review-card text-center text-lg-start"
-                  onMouseEnter={handleCardEnter}
-                  onMouseLeave={handleCardLeave}
-                  onTouchStart={handleCardEnter}
-                  onTouchEnd={handleCardLeave}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    boxShadow: '0 8px 24px rgba(20, 24, 31, 0.06)',
-                    border: '1px solid rgba(20, 24, 31, 0.05)',
-                    padding: 'clamp(22px, 2.8vw, 28px)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    height: '100%',
-                    minHeight: '268px',
-                    transition: 'transform 0.28s ease, box-shadow 0.28s ease',
-                  }}
+                  className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
+                  style={{ borderTop: '1px solid rgba(0, 0, 0, 0.06)' }}
                 >
+                  <div
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      flexShrink: 0,
+                      border: '1.5px solid #FC3F04',
+                    }}
+                  >
+                    <img
+                      src={item.avatar}
+                      alt={item.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </div>
                   <div>
-                    <StarRating />
-                    <p
+                    <h4
                       style={{
                         fontFamily: 'var(--font-body)',
-                        fontSize: '14.5px',
-                        lineHeight: 1.72,
-                        color: '#4B5563',
-                        marginBottom: '20px',
+                        fontSize: '15px',
+                        fontWeight: 700,
+                        color: '#14181F',
+                        margin: 0,
                       }}
                     >
-                      {item.text}
-                    </p>
-                  </div>
-
-                  <div
-                    className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
-                    style={{ borderTop: '1px solid rgba(0, 0, 0, 0.06)' }}
-                  >
-                    <div
+                      {item.name}
+                    </h4>
+                    <span
                       style={{
-                        width: '46px',
-                        height: '46px',
-                        borderRadius: '50%',
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                        border: '1.5px solid #FC3F04',
+                        fontFamily: 'var(--font-body)',
+                        fontSize: '13px',
+                        color: '#6B7280',
                       }}
                     >
-                      <img
-                        src={item.avatar}
-                        alt={item.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
-                    </div>
-                    <div>
-                      <h4
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '15px',
-                          fontWeight: 700,
-                          color: '#14181F',
-                          margin: 0,
-                        }}
-                      >
-                        {item.name}
-                      </h4>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '13px',
-                          color: '#6B7280',
-                        }}
-                      >
-                        {item.location}
-                      </span>
-                    </div>
+                      {item.location}
+                    </span>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
+      </div>
 
-        {/* Manual Prev / Next Step Controls */}
+      {/* Manual Prev / Next Step Controls */}
+      <div className="container-custom">
         <div className="d-flex align-items-center justify-content-center gap-3 mt-4">
           <button
             type="button"
